@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>장승민 포트폴리오</title>
+<meta name="claude:search" content="장승민의 작업물 포트폴리오. 화면이 두 구역으로 나뉨. 한쪽은 전체를 보여 주는 소개 문장으로, 작업 이름 앞에 실제 작업 화면이 작은 조각으로 끼어 있음. 다른 쪽은 문장에서 누른 작업 하나의 큰 화면과 역할·도구·링크. 맨 아래에 이름과 메일. e스포츠 직무 셀프 체크, 세미나 Q&A 무대 화면, 아틀리, 모리, Galaxy 30초 광고 영상, 포코피아 팬 영상(둘 다 바로 재생).">
+<link href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
+<script>document.documentElement.classList.add(location.hash||/[?&]now\b/.test(location.search)||matchMedia('(prefers-reduced-motion:reduce)').matches?'skip':'pre')</script>
+<style>
+/* 구성: 화면 하나를 두 구역으로 나눔. .all = 전체를 보여 주는 소개 문장(작업 이름 앞의 .chip 은 그 작업의 실제 화면),
+   .sel = 문장에서 누른 작업 하나(.work). 맨 아래 .foot 에 이름·메일. 좁은 화면에서는 두 구역이 위아래로 놓임 */
+:root{color-scheme:light;--frame:#e8e3de;--panel:#fbf9f6;--ink:#151414;--dim:#75706b;--pale:#8f8983;--line:#e4dfd9;--red:#e4002b;--gap:8px;
+ --kr:"Pretendard Variable",Pretendard,system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--frame);-webkit-tap-highlight-color:transparent}
+body{margin:0;padding:var(--gap);color:var(--ink);font:15px/1.5 var(--kr);word-break:keep-all;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px;border-radius:4px}
+[hidden]{display:none!important}
+.hero{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr auto;min-height:calc(100vh - var(--gap)*2);min-height:calc(100svh - var(--gap)*2);background:var(--panel);border-radius:14px;overflow:hidden}
+.all,.sel{display:grid;align-content:center;padding:32px}
+.sel{position:relative;background:#f4f0ea;border-left:1px solid var(--line)}
+.foot{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 32px;border-top:1px solid var(--line);font-size:13px;color:var(--dim)}
+.foot b{color:var(--ink);font-weight:700;margin-right:.5em}
+.foot a{text-decoration:none}
+.foot a:hover{color:var(--ink)}
+.say{margin:0;font-size:clamp(26px,3.3vw,56px);font-weight:600;line-height:1.45;letter-spacing:-.035em;color:var(--pale);text-wrap:balance}
+.say a{color:var(--ink);white-space:nowrap;text-decoration:underline .06em transparent;text-underline-offset:.2em;transition:text-decoration-color .25s}
+.say a:hover,.say a[aria-current]{text-decoration-color:var(--red)}
+
+/* 조각: 글자 크기를 따라가는 작은 화면. 흰 테두리와 겹친 그림자로 두께를 내고, 살짝 기울어 있다가 포인터를 따라 돎 */
+.chip{display:inline-block;height:1.14em;aspect-ratio:16/9;margin:0 .17em 0 .05em;vertical-align:-.25em;padding:.06em;border-radius:.26em;background:linear-gradient(#fff,#ebe7e1);
+ transform:perspective(9em) rotateX(var(--rx,7deg)) rotateY(var(--ry,var(--ty,-14deg)));transition:transform .45s cubic-bezier(.2,.8,.2,1),scale .45s cubic-bezier(.2,.8,.2,1);
+ box-shadow:.02em .03em 0 #d9d4cc,.04em .06em 0 #d2cdc5,.06em .09em 0 #cbc6bd,.1em .3em .4em -.1em rgba(50,35,20,.35),.2em .6em 1em -.3em rgba(50,35,20,.3)}
+.chip.tall{aspect-ratio:560/1211;height:1.62em;vertical-align:-.46em;border-radius:.2em}
+.chip img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:.2em}
+.chip.tall img{border-radius:.15em}
+.say a[data-i="1"] .chip,.say a[data-i="3"] .chip{--ty:13deg}
+.ph{white-space:nowrap}
+.say a:hover .chip{scale:1.12}
+/* 펼친 작업의 조각은 큰 화면 자리로 옮겨 가 있으므로 문장에는 빈 자리만 남음 */
+.say a.out .chip{background:none;box-shadow:none;outline:1.5px dashed #d3cdc5;outline-offset:-2px;scale:1}
+.say a.out .chip img{visibility:hidden}
+/* 로딩 화면: 따로 띄우는 막 없이 실제 첫 화면을 어둡게 한 채 크게 당기고 3D로 기울여 보여 줌. 문장을 한 구절씩 훑어 내려가다가
+   다 받으면 뒤로 빠지며 수평이 되고 밝아짐. html.pre = 어두운 색·오른쪽 구역 숨김, html.lit = 색이 부드럽게 바뀌는 동안 */
+@property --frame{syntax:'<color>';inherits:true;initial-value:#e8e3de}
+@property --panel{syntax:'<color>';inherits:true;initial-value:#fbf9f6}
+@property --ink{syntax:'<color>';inherits:true;initial-value:#151414}
+@property --pale{syntax:'<color>';inherits:true;initial-value:#8f8983}
+html.pre{--frame:#151414;--panel:#151414;--ink:#f6f2ec;--pale:#736d67;--dim:#9a948d}
+html.lit{transition:--frame 1s,--panel 1s,--ink 1s,--pale 1s}
+#load{position:fixed;inset:0;z-index:-1;pointer-events:none}
+.ltop{position:absolute;left:28px;right:28px;top:20px;margin:0;display:flex;justify-content:space-between;font-size:13px;color:var(--dim)}
+.ltop b{margin-right:6px;color:var(--ink);font-weight:600}
+.lnum{position:absolute;right:2vw;bottom:-.1em;margin:0;font-size:min(30vw,54vh);line-height:1;font-weight:700;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1.5px rgba(246,242,236,.17)}
+.lbar{position:absolute;left:0;bottom:0;width:100%;height:3px;background:var(--red);transform-origin:0 50%;transform:scaleX(0)}
+.skip #load{display:none}
+html.loading{overflow:hidden}
+.loading .hero{pointer-events:none}
+.loading .ph:not(.wait){transition:opacity .45s}
+.pre .hero{background:none}
+.pre .sel,.pre .foot{opacity:0}
+.ph.wait{opacity:0}
+.ph.old{opacity:.26}
+@keyframes pop{from{opacity:0;scale:.5}}
+@keyframes fade{from{opacity:0}}
+.boot .chip{animation:pop .7s cubic-bezier(.2,.9,.3,1.2) both}
+.say a[data-i="1"] .chip{animation-delay:.12s}
+.say a[data-i="2"] .chip{animation-delay:.24s}
+.say a[data-i="3"] .chip{animation-delay:.36s}
+.say a[data-i="4"] .chip{animation-delay:.48s}
+.say a[data-i="5"] .chip{animation-delay:.6s}
+
+/* 고른 작업 구역: 고르기 전에는 안내 한 줄, 고르면 큰 화면 한 장과 그 아래 설명 */
+.hint{margin:0;text-align:center;color:var(--dim);font-size:14px}
+.hint b{display:block;margin-bottom:4px;color:var(--ink);font-size:18px;font-weight:600;letter-spacing:-.02em}
+.work{display:grid;grid-template-columns:minmax(0,1fr);scroll-margin:12px}
+.card{display:grid;width:min(100%,calc((100svh - 458px - var(--extra,0px))*16/9))}
+/* 영상 작업은 화면 자리에서 바로 재생 */
+.vid{width:min(100%,calc((100svh - 458px - var(--extra,0px))*16/9))}
+.vid video{display:block;width:100%;aspect-ratio:16/9;border-radius:10px;background:#000}
+.frame{display:block;position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#efebe5;box-shadow:0 0 0 1px rgba(40,30,20,.07)}
+.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;user-select:none;-webkit-user-drag:none}
+/* 가로 화면은 옆으로 나란히 놓고 --at(지금 장)에 맞춰 밀어서 넘김. --dx 는 끄는 동안의 손 위치 */
+.frame:not(.tallf){touch-action:pan-y;cursor:grab}
+.frame:not(.tallf) img{transform:translateX(calc((var(--j) - var(--at,0))*100% + var(--dx,0px)));transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.frame.drag{cursor:grabbing}
+.frame.drag img{transition:none}
+.tallf{aspect-ratio:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;overflow:visible;background:none;box-shadow:none;border-radius:0}
+.tallf img{position:static;height:auto;border-radius:12px;box-shadow:0 0 0 1px rgba(40,30,20,.1)}
+.card:has(.tallf){cursor:default}
+.nav{display:flex;align-items:center;justify-content:center;gap:6px;padding-top:8px}
+.nav button{width:30px;height:30px;border-radius:50%;text-align:center;font-size:15px;color:var(--dim)}
+.nav button:hover{background:#efebe5;color:var(--ink)}
+.nav button:disabled{opacity:.28;background:none;color:var(--dim);cursor:default}
+.dots{display:flex}
+.dots i{padding:6px 4px;cursor:pointer}
+.dots i::before{content:"";display:block;width:6px;height:6px;border-radius:50%;background:#d3cdc5}
+.dots i.cur::before{background:var(--ink)}
+.more{order:1;padding-top:6px}
+.meta{margin:0;font-size:13px;color:var(--dim)}
+.more h2{margin:4px 0 6px;font-size:clamp(22px,2vw,28px);font-weight:800;letter-spacing:-.04em;line-height:1.2}
+.key{margin:0 0 14px;color:var(--dim)}
+.more dl{margin:0;padding-top:12px;border-top:1px solid var(--line);display:grid;grid-template-columns:5em 1fr;gap:6px 10px;font-size:13.5px}
+.more dt{color:var(--dim)}
+.more dd{margin:0;font-weight:600}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:16px 0 0}
+.go{background:var(--ink);color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:10px 16px;border-radius:99px}
+.go:hover{background:var(--red)}
+.go.alt{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.go.alt:hover{background:var(--ink);color:#fff}
+/* 접기는 고른 작업 구역의 오른쪽 위 */
+.shut{position:absolute;top:12px;right:16px;font-size:13px;color:var(--dim);padding:6px 12px;border-radius:99px}
+.shut::after{content:"✕";margin-left:6px;font-size:11px}
+.shut:hover{color:var(--ink);background:#e9e4dc}
+.hero.on .hint{display:none}
+
+/* 좁은 화면: 두 구역이 위아래로 */
+@media(max-width:900px){
+ :root{--gap:6px}
+ .hero{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr auto}
+ .all{min-height:44svh;padding:28px 20px}
+ .sel{padding:20px;border-left:0;border-top:1px solid var(--line)}
+ .shut{position:static;justify-self:end;margin:-8px -8px 6px 0}
+ .foot{padding:12px 20px}
+ .say{font-size:clamp(26px,7.4vw,44px);line-height:1.5}
+ .ph{white-space:normal}
+ .card,.vid{width:100%}
+ .tallf{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;padding:1px}
+ .tallf img{flex:0 0 44%;scroll-snap-align:start}
+ .nav{padding:6px 0 2px}
+}
+@media(prefers-reduced-motion:reduce){#load{display:none}.chip{animation:none!important;transition:none}.frame img{transition:none!important}}
+</style>
+</head>
+<body class="boot">
+<div id="load" aria-hidden="true"><p class="ltop"><span><b>장승민</b>포트폴리오</span><span id="lname"></span></p><p class="lnum" id="lnum">0</p><i class="lbar" id="lbar"></i></div>
+<div class="hero" id="hero">
+  <section class="all"><nav aria-label="작업 목록"><p class="say" id="say"></p></nav></section>
+  <section class="sel" aria-live="polite">
+    <p class="hint"><b>궁금한 작업을 눌러 보세요</b>화면과 맡은 역할, 링크를 여기서 볼 수 있어요</p>
+    <article class="work" id="work" hidden>
+    <button type="button" class="shut">접기</button>
+    <div class="vid" id="vid" hidden></div>
+    <button type="button" class="card" id="card"><span class="frame" id="frame"></span></button>
+    <div class="more" id="more"></div>
+    <div class="nav"><button type="button" data-d="-1" aria-label="이전">←</button><span class="dots" id="dots" aria-hidden="true"></span><button type="button" data-d="1" aria-label="다음">→</button></div>
+    </article>
+  </section>
+  <footer class="foot"><span><b>장승민</b>포트폴리오</span><a href="mailto:jsm03031212@gmail.com">jsm03031212@gmail.com</a></footer>
+</div>
+
+<script>
+const P=[
+ {sn:'직무 셀프 체크',nm:'e스포츠 직무 셀프 체크',yr:'2026.10 – 11',key:'13문항으로 찾는 14가지 직무 유형',tall:true,
+  facts:[['역할','콘텐츠 팀 · 기획 · 디자인 · 구현'],['도구','HTML · CSS · JS · Node.js'],['지원','농심 e스포츠 · 충남콘텐츠진흥원']],
+  shots:[['sc-start',560,1211],['sc-q1',560,1211],['sc-result',560,1211],['sc-day',560,1211]],link:['열어 보기','https://esports-self-check.onrender.com']},
+ {sn:'Q&A 무대 화면',nm:'세미나 Q&A 무대 화면',yr:'2026.10 – 11',key:'참가자의 폰에서 무대 스크린까지',
+  facts:[['역할','콘텐츠 팀 · 기획 · 디자인 · 구현'],['도구','HTML · CSS · JS · Node.js · Render'],
+   ['참가자','폰으로 QR을 찍고 들어와 익명으로 질문 · 공감'],
+   ['관리자','암호 43212로 들어가 답변할 질문을 골라 시작 · 완료 · 숨김'],
+   ['무대','관리자가 고른 질문과 공감 상위 5개가 실시간으로 표시']],
+  shots:[['qna-stage',1400,787],['qna-timetable',1400,787]],
+  links:[['참가자 화면','https://esports-qna.onrender.com'],['무대 화면','https://esports-qna.onrender.com/stage.html'],['관리자 화면','https://esports-qna.onrender.com/host.html']]},
+ {sn:'아틀리',nm:'아틀리',yr:'2026.10 – 12',key:'AI 영상 창작의 길잡이',
+  facts:[['역할','리서치 · UX 설계 · 시제품 구현'],['수업','사용자경험디자인'],['편집기','프리미어 · 애프터 이펙트 · 다빈치 리졸브']],
+  shots:[['atli-s1',1440,810],['atli-s2',1440,810],['atli-s3',1440,810],['atli-s4',1440,810]],link:['시연 사이트 열기','https://clovie-presentation.onrender.com/atli/v6/#0']},
+ {sn:'모리',nm:'모리',yr:'2026.12',key:'그날의 촉감을 다시 만져 보는 3D 웹',
+  facts:[['역할','웹 구성 · 인터랙션'],['도구','Blender · three.js · Midjourney · Higgsfield']],
+  shots:[['mori-s1',1440,810],['mori-s2',1440,810],['mori-s3',1440,810],['mori-s4',1440,810]],link:['사이트 열기','https://hapre0701.github.io/mori-atelier/']},
+ {sn:'30초 광고',nm:'Galaxy 30초 광고',yr:'2026.10 – 12',key:'Every chapter of life, with Galaxy.',video:'video/galaxy.mp4',
+  facts:[['역할','기획 · 3D 제작 · 편집'],['도구','Blender'],['음악','Over the Horizon (Samsung Electronics)'],['길이','본편 34초 · 크레딧 포함 65초']],
+  shots:[['galaxy-poster',1440,810]]},
+ {sn:'포코피아 팬 영상',nm:'포코피아',yr:'2026.10 – 11',key:'종이 인형극으로 옮긴 포코피아 · 수업 작품(비공식 팬 영상)',video:'video/pokopia.mp4',
+  facts:[['역할','연출 · 3D 제작 · 모션'],['도구','Blender · After Effects'],['수업','모션그래픽스'],['길이','87초']],
+  shots:[['pokopia-poster',1440,810]]}
+];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches,narrow=matchMedia('(max-width:900px)');
+const nav=document.querySelector('.nav'),hero=$('hero'),say=$('say'),work=$('work'),frame=$('frame'),more=$('more'),dots=$('dots'),vid=$('vid');
+
+const L=i=>`<a href="#w${i+1}" data-i="${i}"><span class="chip${P[i].tall?' tall':''}"><img src="img/${P[i].shots[0][0]}.webp" alt=""></span>${esc(P[i].sn)}</a>`;
+const w=s=>`<span class="w">${s}</span>`;
+/* 구절(.ph) 단위로만 줄이 바뀜 */
+say.innerHTML=[w('e스포츠 세미나를 위한'),L(0)+w('와'),L(1)+w(','),w('편집 입문자를 위한 ')+L(2)+w(','),w('촉감의 기억을 위한 ')+L(3)+w(','),w('갤럭시를 위한 ')+L(4)+w('와'),L(5)].map(x=>`<span class="ph">${x}</span>`).join(' ');
+const links=[...say.querySelectorAll('a')],chips=links.map(a=>a.firstElementChild);
+
+/* 펼친 작업 채우기. 가로 화면은 한 장씩 넘겨 보고, 폰 화면은 네 장이 나란히 보임 */
+/* 그림을 미리 받아 두어 바뀔 때 빈 화면이 안 보이게. 받은 수는 로딩 화면의 숫자가 됨 */
+const urls=P.flatMap(p=>p.shots.map(s=>'img/'+s[0]+'.webp'));let got=0;
+urls.forEach(u=>{const im=new Image();im.onload=im.onerror=()=>got++;im.src=u});
+let cur=-1,at=0;
+const paint=()=>{
+  frame.style.setProperty('--at',at);
+  [...frame.children].forEach((e,j)=>e.classList.toggle('cur',j===at));
+  [...dots.children].forEach((e,j)=>e.classList.toggle('cur',j===at));
+  const n=count();nav.hidden=n<2;
+  nav.firstElementChild.disabled=at<1;nav.lastElementChild.disabled=at>n-2;
+};
+const fill=i=>{
+  const p=P[i];at=0;
+  frame.className='frame'+(p.tall?' tallf':'');
+  frame.innerHTML=p.shots.map(([n,w,h],j)=>`<img src="img/${n}.webp" width="${w}" height="${h}" style="--j:${j}" decoding="sync" draggable="false" alt="">`).join('');
+  dots.innerHTML=p.tall||p.shots.length<2?'':p.shots.map((_,j)=>`<i data-j="${j}"></i>`).join('');
+  paint();
+  $('card').hidden=!!p.video;vid.hidden=!p.video;
+  if(p.video)vid.innerHTML=`<video src="${p.video}" poster="img/${p.shots[0][0]}.webp" controls playsinline preload="metadata"></video>`;
+  $('card').setAttribute('aria-label',p.nm+(p.tall?' 화면':' 다음 화면 보기'));
+  more.innerHTML=`<p class="meta">${esc(p.yr)}</p><h2>${esc(p.nm)}</h2><p class="key">${esc(p.key)}</p>
+  <dl>${p.facts.map(f=>`<dt>${esc(f[0])}</dt><dd>${esc(f[1])}</dd>`).join('')}</dl>
+  ${(p.links||(p.link?[p.link]:[])).map((l,k)=>`<a class="go${k?' alt':''}" href="${esc(l[1])}" target="_blank" rel="noopener">${esc(l[0])}</a>`).join('').replace(/.+/s,'<p class="acts">$&</p>')}`;
+  work.style.setProperty('--extra',Math.max(0,p.facts.length-4)*26+'px');   // 표가 길면 그만큼 화면을 줄여 한 화면에 들어가게
+};
+/* 펼치기·접기. 페이지 전체가 겹쳐 바뀌는 전환은 쓰지 않고(깜빡임 방지), 조각과 큰 화면이 서로 오가는 움직임만 씀 */
+const hint=document.querySelector('.hint'),shutB=document.querySelector('.shut');
+const stop=()=>work.getAnimations({subtree:true}).forEach(a=>a.cancel());
+const parts=i=>{   // 날아다니는 화면 하나(el)와 뒤따르는 나머지(rest). 좁은 화면의 폰 줄은 옆으로 밀리는 칸이라 날지 않음
+  const fly=!(P[i].tall&&narrow.matches),el=P[i].video?vid:P[i].tall?frame.firstElementChild:frame;
+  return {fly,el,rest:[...(P[i].tall?[...frame.children].slice(fly?1:0):[]),nav,...more.children]};
+};
+const toChip=(i,el)=>{const a=chips[i].getBoundingClientRect(),b=el.getBoundingClientRect();
+  return {transformOrigin:'0 0',transform:`translate(${a.left-b.left}px,${a.top-b.top}px) scale(${a.width/b.width},${a.height/b.height})`}};
+const rested={transformOrigin:'0 0',transform:'none'};
+function set(i){
+  if(i===cur)return;
+  const from=cur;cur=i;stop();
+  links.forEach((a,j)=>j===i?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
+  document.body.classList.remove('boot');
+  if(i<0){
+    scrollTo({top:0,behavior:reduce?'auto':'smooth'});
+    return reduce?shut():fold(from);
+  }
+  vid.innerHTML='';hero.classList.add('on');work.hidden=false;   // 다른 작업으로 가면 영상도 멈춤
+  links.forEach((a,j)=>a.classList.toggle('out',j===i));
+  if(from>=0)back(from,true);   // 보던 작업의 조각은 제자리에 다시 나타남
+  fill(i);work.scrollIntoView({block:narrow.matches?'start':'nearest',behavior:reduce?'auto':'smooth'});reduce||grow(i);
+}
+const shut=()=>{stop();vid.innerHTML='';hero.classList.remove('on');work.hidden=true;links.forEach(a=>a.classList.remove('out'))};
+/* 조각이 문장 속 제자리로 돌아온 순간: 날아와 앉았으면 살짝 눌렸다 펴지고, 아니면 작게 솟아남 */
+const back=(i,pop)=>reduce||chips[i].animate(pop?[{opacity:0,scale:.5},{opacity:1,scale:1}]:[{scale:1.14},{scale:1}],{duration:pop?320:260,easing:'cubic-bezier(.2,.9,.3,1.2)'});
+/* 열릴 때: 문장 속 조각이 큰 화면 자리로 커지며 옮겨 오고, 나머지는 한 줄씩 뒤따라 올라옴 */
+function grow(i){
+  const {fly,el,rest}=parts(i);
+  if(fly)el.animate([toChip(i,el),rested],{duration:560,easing:'cubic-bezier(.2,.8,.2,1)'});
+  rest.forEach((e,k)=>
+    e.animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:420,delay:150+k*45,easing:'ease-out',fill:'backwards'}));
+}
+/* 접을 때: 열릴 때의 거꾸로. 설명이 먼저 내려앉고 큰 화면이 문장 속 조각으로 줄어들어 돌아감 */
+function fold(i){
+  const {fly,el,rest}=parts(i);
+  vid.querySelector('video')?.pause();
+  const out=[...rest,shutB].map(e=>e.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(8px)'}],{duration:200,easing:'ease-in',fill:'forwards'}));
+  const last=fly?el.animate([rested,toChip(i,el)],{duration:440,easing:'cubic-bezier(.5,0,.2,1)',fill:'forwards'}):out[0];
+  last.finished.then(()=>{
+    shut();back(i,!fly);
+    hint.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:320,easing:'ease-out'});
+  },()=>{});   // 접히는 중에 다른 작업을 누르면 여기서 그만두고 그 작업이 열림
+}
+/* 옆으로 넘기기: 그 작업 안에서만 한 장씩. 끝에서는 멈춤 */
+const count=()=>cur<0||P[cur].tall?1:P[cur].shots.length;
+const step=d=>{
+  if(at+d<0||at+d>=count())return;
+  at+=d;paint();
+};
+document.addEventListener('click',e=>{
+  const a=e.target.closest('.say a');
+  if(a){e.preventDefault();return set(cur===+a.dataset.i?-1:+a.dataset.i)}
+  if(e.target.closest('.shut'))return set(-1);
+  const b=e.target.closest('.nav button');if(b)return step(+b.dataset.d);
+  const d=e.target.closest('.dots i');if(d){at=+d.dataset.j;return paint()}
+  if(cur>=0&&e.target.closest('#card')&&!P[cur].tall&&!dragged)step(1);
+});
+addEventListener('keydown',e=>{
+  if(cur<0)return;
+  if(e.key==='Escape')return set(-1);
+  if(e.target.closest('video'))return;   // 영상에서는 방향키가 재생 위치를 옮김
+  if(e.key==='ArrowRight')step(1);
+  else if(e.key==='ArrowLeft')step(-1);
+});
+/* 끌어서 넘기기(마우스·손가락 공통): 화면이 손을 따라오고, 50px 넘게 끌거나 빠르게 튕기면 넘어감 */
+let x0=null,t0=0,dragged=false;
+frame.addEventListener('pointerdown',e=>{
+  if(cur<0||P[cur].tall||e.button)return;
+  x0=e.clientX;t0=e.timeStamp;dragged=false;
+});
+addEventListener('pointermove',e=>{
+  if(x0===null)return;
+  const dx=e.clientX-x0;
+  if(!dragged&&Math.abs(dx)<8)return;
+  dragged=true;frame.classList.add('drag');
+  const edge=dx>0?at<1:at>count()-2;   // 끝에서 더 끌면 조금만 따라오다 되돌아감
+  frame.style.setProperty('--dx',(edge?dx*.25:dx)+'px');
+});
+const drop=e=>{
+  if(x0===null)return;
+  const dx=e.clientX-x0;x0=null;
+  frame.classList.remove('drag');frame.style.removeProperty('--dx');
+  if(dragged&&e.type==='pointerup'&&(Math.abs(dx)>50||e.timeStamp-t0<250&&Math.abs(dx)>20))step(dx<0?1:-1);
+};
+addEventListener('pointerup',drop);addEventListener('pointercancel',drop);
+/* 조각이 포인터를 따라 기울어짐 */
+say.addEventListener('pointermove',e=>{
+  const a=e.target.closest('a');if(!a||e.pointerType==='touch'||reduce)return;
+  const r=a.getBoundingClientRect(),c=a.firstElementChild;
+  c.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*40+'deg');
+  c.style.setProperty('--rx',(.5-(e.clientY-r.top)/r.height)*30+'deg');
+});
+say.addEventListener('pointerout',e=>{
+  const a=e.target.closest('a');if(!a||a.contains(e.relatedTarget))return;
+  a.firstElementChild.style.removeProperty('--ry');a.firstElementChild.style.removeProperty('--rx');
+});
+/* 확인용: 주소 끝에 #w3 이나 #w3-2 를 붙이면 그 작업이 펼쳐진 채로(둘째 화면이 보이는 채로) 열림 */
+const m=location.hash.match(/^#w(\d)(?:-(\d))?$/);
+if(m&&P[m[1]-1]){set(m[1]-1);for(let k=1;k<(+m[2]||1);k++)step(1)}
+/* 로딩 화면. 첫 화면 자체를 어둡게 한 채 크게 당겨 기울여 놓고, 그림을 받는 만큼 문장을 한 구절씩 나타내며 따라 내려감(이미 받아 둔 경우에도 2.8초에 걸쳐).
+   구절마다 기울기가 좌우로 바뀌고, 그 작업의 조각이 크게 날아와 제자리에 박힘. 다 받으면 뒤로 빠지며 수평이 되고 밝아짐.
+   움직임 줄이기 설정이나 확인용 주소(#w3, ?now)에서는 건너뜀 */
+(()=>{
+  const L=$('load'),root=document.documentElement;
+  if(getComputedStyle(L).display==='none')return L.remove();
+  document.body.classList.remove('boot');root.classList.add('loading');
+  const num=$('lnum'),bar=$('lbar'),nm=$('lname'),ph=[...say.children],N=ph.length-1,ease='cubic-bezier(.7,0,.15,1)';
+  ph.forEach(e=>e.classList.add('wait'));
+  /* 카메라: hero 를 화면 가운데(cx,cy)를 축으로 돌리고 당김. A = 구절마다 자세(위아래·좌우·비틀림 각도, 당김 배율)라서 구절이 바뀔 때마다 크게 휘둘림.
+     pose(k,el) = k번째 구절 el 이 가운데에 오는 transform, el 이 없으면 같은 꼴의 제자리(끝 자세). 확대·기울기와 상관없는 offset 값으로 계산.
+     좁은 화면은 문장이 이미 폭을 다 쓰므로 조금만 당기고 위아래로만 따라가며 각도도 줄임 */
+  const A=[[14,-20,3,1],[8,20,-4,.82],[16,-15,2,1.06],[6,20,-5,.8],[14,-20,4,1],[9,17,-3,.86],[12,-12,2,1.08]],
+    cx=innerWidth/2-hero.offsetLeft,cy=innerHeight*.46-hero.offsetTop;
+  hero.style.transformOrigin=`${cx}px ${cy}px`;
+  const pose=(k,el)=>{
+    if(!el)return 'perspective(2000px) rotateX(0deg) rotateY(0deg) rotateZ(0deg) scale(1) translate(0px,0px)';
+    const m=narrow.matches,[rx,ry,rz,z]=A[k],f=m?.55:1,w=el.offsetWidth,h=el.offsetHeight,
+      off=p=>el['offset'+p]-(el.offsetParent===hero?0:hero['offset'+p]),
+      s=m?1.08*z**.4:Math.min(innerWidth*.62/w,innerHeight*.3/h,4.5)*z;
+    return `perspective(2000px) rotateX(${rx*f}deg) rotateY(${ry*f}deg) rotateZ(${rz*f}deg) scale(${s}) translate(${m?0:cx-off('Left')-w/2}px,${cy-off('Top')-h/2}px)`;
+  };
+  const show=k=>{
+    const a=ph[k].querySelector('a');
+    hero.style.transform=pose(k,ph[k]);
+    ph[k-1]?.classList.add('old');
+    ph[k].classList.remove('wait');
+    ph[k].animate([{opacity:0,filter:'blur(8px)'},{opacity:1,filter:'blur(0px)'}],{duration:360,easing:'ease-out'});
+    if(!a)return;
+    nm.textContent=`0${k} / 0${N} · ${P[a.dataset.i].sn}`;
+    /* 조각이 크게 날아와 박히며 한 번 튕기고, 그 순간 화면이 살짝 튕기고 작업 이름이 빨갛게 번쩍임 */
+    a.firstElementChild.animate([{opacity:0,scale:6,rotate:'-22deg',easing:'cubic-bezier(.6,0,.9,.4)'},{opacity:1,scale:.86,rotate:'3deg',offset:.6,easing:'ease-out'},{scale:1.07,rotate:'-1deg',offset:.82},{scale:1,rotate:'0deg'}],{duration:640,delay:100,fill:'backwards'});
+    hero.animate({scale:[1,1.05,1]},{duration:320,delay:470,easing:'ease-out'});
+    a.animate([{color:'#e4002b'},{color:'#f6f2ec'}],{duration:700,delay:470,easing:'ease-out'});
+  };
+  const leave=()=>{
+    L.style.zIndex=9;L.animate([{opacity:1},{opacity:0}],{duration:300,fill:'forwards'});
+    root.classList.add('lit');root.classList.remove('pre');
+    ph.forEach(e=>e.classList.remove('old'));
+    hero.querySelectorAll('.sel,.foot').forEach(e=>e.animate([{opacity:0},{opacity:1}],{duration:800,delay:350,easing:'ease-out',fill:'backwards'}));
+    /* 한 번 더 당겼다가 크게 뒤로 빠지고, 제자리를 살짝 지나쳤다가 앉음 */
+    hero.animate([{scale:1},{scale:1.1,offset:.16},{scale:1}],{duration:1250,easing:'ease-in-out'});
+    hero.style.transition='transform 1.1s cubic-bezier(.7,0,.15,1.025) .15s';hero.style.transform=pose();
+    setTimeout(()=>{hero.style.transition=hero.style.transform=hero.style.transformOrigin='';root.classList.remove('loading','lit');L.remove()},1300);
+  };
+  show(0);hero.getBoundingClientRect();hero.style.transition='transform .62s cubic-bezier(.55,0,.2,1.22)';   // 처음 자세는 움직임 없이 바로 잡고, 그다음부터는 휙 넘어가 살짝 지나쳤다 돌아옴
+  let shown=0,seen=0;const t0=performance.now();
+  const tick=now=>{
+    const goal=now-t0>8000?1:Math.max(0,Math.min(got/urls.length,(now-t0)/2800));   // 8초가 지나면 덜 받았어도 넘어감
+    shown+=(goal-shown)*.14;if(goal-shown<.004)shown=goal;
+    num.textContent=Math.round(shown*100);bar.style.transform=`scaleX(${shown})`;
+    while(seen<N&&shown>=(seen+1)/(N+.5))show(++seen);
+    shown<1?requestAnimationFrame(tick):setTimeout(leave,500);
+  };
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
