@@ -27,7 +27,10 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .foot b{color:var(--ink);font-weight:700;margin-right:.5em}
 .foot a{text-decoration:none}
 .foot a:hover{color:var(--ink)}
-.say{margin:0;font-size:clamp(26px,3.3vw,56px);font-weight:600;line-height:1.45;letter-spacing:-.035em;color:var(--pale);text-wrap:balance}
+/* 문장은 작업마다 한 줄(.ph). 두 칸으로 맞춤: 왼쪽 칸 "~를 위한"(.for)은 오른쪽 끝을, 오른쪽 칸 조각+이름(.it)은 왼쪽 끝을 맞춰 조각이 세로로 한 줄에 섬 */
+.say{margin:0;display:grid;grid-template-columns:max-content max-content;justify-content:start;column-gap:.3em;font-size:clamp(18px,calc((50vw - 76px)/17.3),48px);font-weight:600;line-height:1.5;letter-spacing:-.035em;color:var(--pale)}
+.ph{display:grid;grid-template-columns:subgrid;grid-column:1/-1;align-items:baseline;white-space:nowrap}
+.for{justify-self:end}
 .say a{color:var(--ink);white-space:nowrap;text-decoration:underline .06em transparent;text-underline-offset:.2em;transition:text-decoration-color .25s}
 .say a:hover,.say a[aria-current]{text-decoration-color:var(--red)}
 
@@ -35,11 +38,10 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .chip{display:inline-block;height:1.14em;aspect-ratio:16/9;margin:0 .17em 0 .05em;vertical-align:-.25em;padding:.06em;border-radius:.26em;background:linear-gradient(#fff,#ebe7e1);
  transform:perspective(9em) rotateX(var(--rx,7deg)) rotateY(var(--ry,var(--ty,-14deg)));transition:transform .45s cubic-bezier(.2,.8,.2,1),scale .45s cubic-bezier(.2,.8,.2,1);
  box-shadow:.02em .03em 0 #d9d4cc,.04em .06em 0 #d2cdc5,.06em .09em 0 #cbc6bd,.1em .3em .4em -.1em rgba(50,35,20,.35),.2em .6em 1em -.3em rgba(50,35,20,.3)}
-.chip.tall{aspect-ratio:560/1211;height:1.62em;vertical-align:-.46em;border-radius:.2em}
+.chip.tall{aspect-ratio:560/1211;height:1.62em;vertical-align:-.46em;border-radius:.2em;margin:0 .81em 0 .69em}   /* 좁은 세로 조각도 가로 조각과 같은 폭의 자리를 차지해 이름이 같은 줄에서 시작 */
 .chip img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:.2em}
 .chip.tall img{border-radius:.15em}
 .say a[data-i="1"] .chip,.say a[data-i="3"] .chip{--ty:13deg}
-.ph{white-space:nowrap}
 .say a:hover .chip{scale:1.12}
 /* 펼친 작업의 조각은 큰 화면 자리로 옮겨 가 있으므로 문장에는 빈 자리만 남음 */
 .say a.out .chip{background:none;box-shadow:none;outline:1.5px dashed #d3cdc5;outline-offset:-2px;scale:1}
@@ -126,8 +128,10 @@ html.loading{overflow:hidden}
  .sel{padding:20px;border-left:0;border-top:1px solid var(--line)}
  .shut{position:static;justify-self:end;margin:-8px -8px 6px 0}
  .foot{padding:12px 20px}
- .say{font-size:clamp(26px,7.4vw,44px);line-height:1.5}
- .ph{white-space:normal}
+ .say{grid-template-columns:minmax(0,1fr);font-size:clamp(26px,7.4vw,44px)}
+ .for{justify-self:start;margin-top:.55em;font-size:.52em;line-height:1.3}
+ .for:empty{display:none}
+ .ph:first-child .for{margin-top:0}
  .card,.vid{width:100%}
  .tallf{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;padding:1px}
  .tallf img{flex:0 0 44%;scroll-snap-align:start}
@@ -185,8 +189,9 @@ const nav=document.querySelector('.nav'),hero=$('hero'),say=$('say'),work=$('wor
 
 const L=i=>`<a href="#w${i+1}" data-i="${i}"><span class="chip${P[i].tall?' tall':''}"><img src="img/${P[i].shots[0][0]}.webp" alt=""></span>${esc(P[i].sn)}</a>`;
 const w=s=>`<span class="w">${s}</span>`;
-/* 구절(.ph) 단위로만 줄이 바뀜 */
-say.innerHTML=[w('e스포츠 세미나를 위한'),L(0)+w('와'),L(1)+w(','),w('편집 입문자를 위한 ')+L(2)+w(','),w('촉감의 기억을 위한 ')+L(3)+w(','),w('갤럭시를 위한 ')+L(4)+w('와'),L(5)].map(x=>`<span class="ph">${x}</span>`).join(' ');
+/* 작업마다 한 줄: "~를 위한"(f) + 조각과 이름(i번째 작업) + 뒤에 붙는 말(t). 같은 목적의 둘째 작업은 f 를 비워 둠 */
+const row=(f,i,t)=>`<span class="ph"><span class="for">${f}</span><span class="it">${L(i)}${t?w(t):''}</span></span>`;
+say.innerHTML=row('e스포츠 세미나를 위한',0,'와')+row('',1,',')+row('편집 입문자를 위한',2,',')+row('촉감의 기억을 위한',3,',')+row('갤럭시를 위한',4,',')+row('종이 무대를 위한',5);
 const links=[...say.querySelectorAll('a')],chips=links.map(a=>a.firstElementChild);
 
 /* 펼친 작업 채우기. 가로 화면은 한 장씩 넘겨 보고, 폰 화면은 네 장이 나란히 보임 */
@@ -326,17 +331,17 @@ if(m&&P[m[1]-1]){set(m[1]-1);for(let k=1;k<(+m[2]||1);k++)step(1)}
   const num=$('lnum'),bar=$('lbar'),ph=[...say.children],N=ph.length-1,ease='cubic-bezier(.7,0,.15,1)';
   ph.forEach(e=>e.classList.add('wait'));
   /* 카메라: hero 를 화면 가운데(cx,cy)를 축으로 돌리고 당김. A = 구절마다 자세(위아래·좌우·비틀림 각도, 당김 배율)라서 구절이 바뀔 때마다 크게 휘둘림.
-     pose(k,el) = k번째 구절 el 이 가운데에 오는 transform, el 이 없으면 같은 꼴의 제자리(끝 자세). 확대·기울기와 상관없는 offset 값으로 계산.
+     pose(k,el) = k번째 줄 el 의 두 칸 경계(조각이 서는 세로줄)가 가운데에 오는 transform, el 이 없으면 같은 꼴의 제자리(끝 자세). 확대·기울기와 상관없는 offset 값으로 계산.
      좁은 화면은 문장이 이미 폭을 다 쓰므로 조금만 당기고 위아래로만 따라가며 각도도 줄임 */
   const A=[[14,-20,3,1],[8,20,-4,.82],[16,-15,2,1.06],[6,20,-5,.8],[14,-20,4,1],[9,17,-3,.86],[12,-12,2,1.08]],
     cx=innerWidth/2-hero.offsetLeft,cy=innerHeight*.46-hero.offsetTop;
   hero.style.transformOrigin=`${cx}px ${cy}px`;
   const pose=(k,el)=>{
     if(!el)return 'perspective(2000px) rotateX(0deg) rotateY(0deg) rotateZ(0deg) scale(1) translate(0px,0px)';
-    const m=narrow.matches,[rx,ry,rz,z]=A[k],f=m?.55:1,w=el.offsetWidth,h=el.offsetHeight,
-      off=p=>el['offset'+p]-(el.offsetParent===hero?0:hero['offset'+p]),
-      s=m?1.08*z**.4:Math.min(innerWidth*.62/w,innerHeight*.3/h,4.5)*z;
-    return `perspective(2000px) rotateX(${rx*f}deg) rotateY(${ry*f}deg) rotateZ(${rz*f}deg) scale(${s}) translate(${m?0:cx-off('Left')-w/2}px,${cy-off('Top')-h/2}px)`;
+    const m=narrow.matches,[rx,ry,rz,z]=A[k],f=m?.55:1,it=el.lastElementChild,h=el.offsetHeight,
+      off=(e,p)=>e['offset'+p]-(e.offsetParent===hero?0:hero['offset'+p]),
+      s=m?1.08*z**.4:Math.min(innerWidth*.44/Math.max(it.offsetWidth,say.offsetWidth-it.offsetWidth),innerHeight*.3/h,4.5)*z;
+    return `perspective(2000px) rotateX(${rx*f}deg) rotateY(${ry*f}deg) rotateZ(${rz*f}deg) scale(${s}) translate(${m?0:cx-off(it,'Left')}px,${cy-off(el,'Top')-h/2}px)`;
   };
   const show=k=>{
     const a=ph[k].querySelector('a');
