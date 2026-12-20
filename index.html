@@ -53,7 +53,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 html.pre{--frame:#151414;--panel:#151414;--ink:#f6f2ec;--pale:#736d67;--dim:#9a948d}
 html.lit{transition:--frame 1s,--panel 1s,--ink 1s,--pale 1s}
 #load{position:fixed;inset:0;z-index:-1;pointer-events:none}
-.ltop{position:absolute;left:28px;right:28px;top:20px;margin:0;display:flex;justify-content:space-between;font-size:13px;color:var(--dim)}
+.ltop{position:absolute;left:28px;top:20px;margin:0;font-size:13px;color:var(--dim)}
 .ltop b{margin-right:6px;color:var(--ink);font-weight:600}
 .lnum{position:absolute;right:2vw;bottom:-.1em;margin:0;font-size:min(30vw,54vh);line-height:1;font-weight:700;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1.5px rgba(246,242,236,.17)}
 .lbar{position:absolute;left:0;bottom:0;width:100%;height:3px;background:var(--red);transform-origin:0 50%;transform:scaleX(0)}
@@ -137,7 +137,7 @@ html.loading{overflow:hidden}
 </style>
 </head>
 <body class="boot">
-<div id="load" aria-hidden="true"><p class="ltop"><span><b>장승민</b>포트폴리오</span><span id="lname"></span></p><p class="lnum" id="lnum">0</p><i class="lbar" id="lbar"></i></div>
+<div id="load" aria-hidden="true"><p class="ltop"><b>장승민</b>포트폴리오</p><p class="lnum" id="lnum">0</p><i class="lbar" id="lbar"></i></div>
 <div class="hero" id="hero">
   <section class="all"><nav aria-label="작업 목록"><p class="say" id="say"></p></nav></section>
   <section class="sel" aria-live="polite">
@@ -323,7 +323,7 @@ if(m&&P[m[1]-1]){set(m[1]-1);for(let k=1;k<(+m[2]||1);k++)step(1)}
   const L=$('load'),root=document.documentElement;
   if(getComputedStyle(L).display==='none')return L.remove();
   document.body.classList.remove('boot');root.classList.add('loading');
-  const num=$('lnum'),bar=$('lbar'),nm=$('lname'),ph=[...say.children],N=ph.length-1,ease='cubic-bezier(.7,0,.15,1)';
+  const num=$('lnum'),bar=$('lbar'),ph=[...say.children],N=ph.length-1,ease='cubic-bezier(.7,0,.15,1)';
   ph.forEach(e=>e.classList.add('wait'));
   /* 카메라: hero 를 화면 가운데(cx,cy)를 축으로 돌리고 당김. A = 구절마다 자세(위아래·좌우·비틀림 각도, 당김 배율)라서 구절이 바뀔 때마다 크게 휘둘림.
      pose(k,el) = k번째 구절 el 이 가운데에 오는 transform, el 이 없으면 같은 꼴의 제자리(끝 자세). 확대·기울기와 상관없는 offset 값으로 계산.
@@ -345,7 +345,6 @@ if(m&&P[m[1]-1]){set(m[1]-1);for(let k=1;k<(+m[2]||1);k++)step(1)}
     ph[k].classList.remove('wait');
     ph[k].animate([{opacity:0,filter:'blur(8px)'},{opacity:1,filter:'blur(0px)'}],{duration:360,easing:'ease-out'});
     if(!a)return;
-    nm.textContent=`0${k} / 0${N} · ${P[a.dataset.i].sn}`;
     /* 조각이 크게 날아와 박히며 한 번 튕기고, 그 순간 화면이 살짝 튕기고 작업 이름이 빨갛게 번쩍임 */
     a.firstElementChild.animate([{opacity:0,scale:6,rotate:'-22deg',easing:'cubic-bezier(.6,0,.9,.4)'},{opacity:1,scale:.86,rotate:'3deg',offset:.6,easing:'ease-out'},{scale:1.07,rotate:'-1deg',offset:.82},{scale:1,rotate:'0deg'}],{duration:640,delay:100,fill:'backwards'});
     hero.animate({scale:[1,1.05,1]},{duration:320,delay:470,easing:'ease-out'});
