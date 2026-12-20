@@ -38,7 +38,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .chip.tall{aspect-ratio:560/1211;height:1.62em;vertical-align:-.46em;border-radius:.2em}
 .chip img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:.2em}
 .chip.tall img{border-radius:.15em}
-.say a[data-i="1"] .chip,.say a[data-i="3"] .chip{--ty:13deg}
+.say a[data-i="1"] .chip,.say a[data-i="3"] .chip,.say a[data-i="5"] .chip{--ty:13deg}
 .ph{white-space:nowrap}
 .say a:hover .chip{scale:1.12}
 /* 펼친 작업의 조각은 큰 화면 자리로 옮겨 가 있으므로 문장에는 빈 자리만 남음 */
@@ -73,6 +73,7 @@ html.loading{overflow:hidden}
 .say a[data-i="3"] .chip{animation-delay:.36s}
 .say a[data-i="4"] .chip{animation-delay:.48s}
 .say a[data-i="5"] .chip{animation-delay:.6s}
+.say a[data-i="6"] .chip{animation-delay:.72s}
 
 /* 고른 작업 구역: 고르기 전에는 안내 한 줄, 고르면 큰 화면 한 장과 그 아래 설명 */
 .hint{margin:0;text-align:center;color:var(--dim);font-size:14px}
@@ -126,7 +127,7 @@ html.loading{overflow:hidden}
  .sel{padding:20px;border-left:0;border-top:1px solid var(--line)}
  .shut{position:static;justify-self:end;margin:-8px -8px 6px 0}
  .foot{padding:12px 20px}
- .say{font-size:clamp(26px,7.4vw,44px);line-height:1.5}
+ .say{font-size:clamp(22px,6.9vw,44px);line-height:1.5}
  .ph{white-space:normal}
  .w{white-space:nowrap}   /* "~를 위한" 안에서는 줄이 안 끊김 */
  .card,.vid{width:100%}
@@ -172,6 +173,9 @@ const P=[
  {sn:'모리',nm:'모리',yr:'2026.12',key:'그날의 촉감을 다시 만져 보는 3D 웹',
   facts:[['역할','웹 구성 · 인터랙션'],['도구','Blender · three.js · Midjourney · Higgsfield']],
   shots:[['mori-s1',1440,810],['mori-s2',1440,810],['mori-s3',1440,810],['mori-s4',1440,810]],link:['사이트 열기','https://hapre0701.github.io/mori-atelier/']},
+ {sn:'학과 포털',nm:'VIS',yr:'2026.09 – 12',key:'장비·강의실 대여, 촬영 모집, 수업 자료를 한곳에서 처리하는 영상학과 포털',
+  facts:[['역할','기획 · 디자인 · 개발'],['도구','Next.js · Supabase · PWA'],['사용자','영상학과 학생 · 조교'],['체험판','가입 없이 학생 · 관리자 화면 체험 (가짜 데이터)']],
+  shots:[['vis-s1',1500,878],['vis-s2',1500,878],['vis-s3',1500,878],['vis-s4',1500,878]],link:['체험판 열기','https://film-dept-portfolio.onrender.com']},
  {sn:'30초 광고',nm:'Galaxy 30초 광고',yr:'2026.10 – 12',key:'Every chapter of life, with Galaxy.',video:'video/galaxy.mp4',
   facts:[['역할','기획 · 3D 제작 · 편집'],['도구','Blender'],['음악','Over the Horizon (Samsung Electronics)'],['길이','본편 34초 · 크레딧 포함 65초']],
   shots:[['galaxy-poster',1440,810]]},
@@ -187,7 +191,7 @@ const nav=document.querySelector('.nav'),hero=$('hero'),say=$('say'),work=$('wor
 const L=i=>`<a href="#w${i+1}" data-i="${i}"><span class="chip${P[i].tall?' tall':''}"><img src="img/${P[i].shots[0][0]}.webp" alt=""></span>${esc(P[i].sn)}</a>`;
 const w=s=>`<span class="w">${s}</span>`;
 /* 구절(.ph) 단위로만 줄이 바뀜 */
-say.innerHTML=[w('e스포츠 세미나를 위한'),L(0)+w('와'),L(1)+w(','),w('편집 입문자를 위한 ')+L(2)+w(','),w('촉감의 기억을 위한 ')+L(3)+w(','),w('갤럭시를 위한 ')+L(4)+w(','),w('포켓몬을 위한'),L(5)].map(x=>`<span class="ph">${x}</span>`).join(' ');
+say.innerHTML=[w('e스포츠 세미나를 위한'),L(0)+w('와'),L(1)+w(','),w('편집 입문자를 위한')+' '+L(2)+w(','),w('촉감의 기억을 위한')+' '+L(3)+w(','),w('영상학과를 위한')+' '+L(4)+w(','),w('갤럭시를 위한')+' '+L(5)+w(','),w('포켓몬을 위한'),L(6)].map(x=>`<span class="ph">${x}</span>`).join(' ');
 const links=[...say.querySelectorAll('a')],chips=links.map(a=>a.firstElementChild);
 
 /* 펼친 작업 채우기. 가로 화면은 한 장씩 넘겨 보고, 폰 화면은 네 장이 나란히 보임 */
@@ -329,7 +333,7 @@ if(m&&P[m[1]-1]){set(m[1]-1);for(let k=1;k<(+m[2]||1);k++)step(1)}
   /* 카메라: hero 를 화면 가운데(cx,cy)를 축으로 돌리고 당김. A = 구절마다 자세(위아래·좌우·비틀림 각도, 당김 배율)라서 구절이 바뀔 때마다 크게 휘둘림.
      pose(k,el) = k번째 구절 el 이 가운데에 오는 transform, el 이 없으면 같은 꼴의 제자리(끝 자세). 확대·기울기와 상관없는 offset 값으로 계산.
      좁은 화면은 문장이 이미 폭을 다 쓰므로 조금만 당기고 위아래로만 따라가며 각도도 줄임 */
-  const A=[[14,-20,3,1],[8,20,-4,.82],[16,-15,2,1.06],[6,20,-5,.8],[14,-20,4,1],[9,17,-3,.86],[13,-16,3,.94],[12,12,-2,1.08]],
+  const A=[[14,-20,3,1],[8,20,-4,.82],[16,-15,2,1.06],[6,20,-5,.8],[14,-20,4,1],[9,17,-3,.86],[15,-18,3,1],[8,18,-4,.86],[13,-16,3,.94],[12,12,-2,1.08]],
     cx=innerWidth/2-hero.offsetLeft,cy=innerHeight*.46-hero.offsetTop;
   hero.style.transformOrigin=`${cx}px ${cy}px`;
   const pose=(k,el)=>{
