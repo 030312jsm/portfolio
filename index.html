@@ -27,7 +27,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .foot b{color:var(--ink);font-weight:700;margin-right:.5em}
 .foot a{text-decoration:none}
 .foot a:hover{color:var(--ink)}
-.say{margin:0;font-size:clamp(26px,3.3vw,56px);font-weight:600;line-height:1.45;letter-spacing:-.035em;color:var(--pale);text-wrap:balance}
+/* 글자 크기는 화면 폭과 높이 중 빠듯한 쪽을 따름: 폭 기준 3.3vw, 높이 기준은 아홉 줄(13.3em)이 왼쪽 구역에 들어가는 크기 */
+.say{margin:0;font-size:clamp(16px,min(3.3vw,(100svh - 150px)/13.3),96px);font-weight:600;line-height:1.45;letter-spacing:-.035em;color:var(--pale);text-wrap:balance}
 .say a{color:var(--ink);white-space:nowrap;text-decoration:underline .06em transparent;text-underline-offset:.2em;transition:text-decoration-color .25s}
 .say a:hover,.say a[aria-current]{text-decoration-color:var(--red)}
 
@@ -127,7 +128,7 @@ html.loading{overflow:hidden}
  .sel{padding:20px;border-left:0;border-top:1px solid var(--line)}
  .shut{position:static;justify-self:end;margin:-8px -8px 6px 0}
  .foot{padding:12px 20px}
- .say{font-size:clamp(22px,6.9vw,44px);line-height:1.5}
+ .say{font-size:clamp(20px,min(6.9vw,9svh),44px);line-height:1.5}
  .ph{white-space:normal}
  .w{white-space:nowrap}   /* "~를 위한" 안에서는 줄이 안 끊김 */
  .card,.vid{width:100%}
@@ -135,6 +136,8 @@ html.loading{overflow:hidden}
  .tallf img{flex:0 0 44%;scroll-snap-align:start}
  .nav{padding:6px 0 2px}
 }
+/* 가로로 든 폰·작은 태블릿: 폭이 넉넉하니 구절(.ph)이 통째로 한 줄 */
+@media(min-width:500px) and (max-width:900px){.ph{white-space:nowrap}}
 @media(prefers-reduced-motion:reduce){#load{display:none}.chip{animation:none!important;transition:none}.frame img{transition:none!important}}
 </style>
 </head>
